@@ -14,24 +14,70 @@ import time
 from datetime import datetime, timedelta
 from unidecode import unidecode
 
+# List of realistic user agents for rotation
+USER_AGENTS = [
+    # Chrome 120 - Windows 10
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    # Chrome 120 - Windows 11
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.2210.61",
+    # Firefox 121 - Windows 10
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
+    # Chrome 119 - macOS
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+    # Safari 17 - macOS
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2 Safari/605.1.15",
+    # Chrome 119 - Linux
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+    # Edge 119 - Windows 11
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36 Edg/119.0.2151.65",
+    # Firefox 120 - Windows 11
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:120.0) Gecko/20100101 Firefox/120.0",
+]
+
 # This code is almost working, needs to be tested with a phone number generator that works and a verification code receiver
 # with these everyone with ia and time can code it and it will work. If you need any help or don't undestand something, you can contact me on my discord: darshed or my linkedIn: https://www.linkedin.com/in/facundo-palomanes-2b1a4b1b5/
+
+def hide_driver_properties(driver):
+    """Spoof driver properties to appear like a real user session"""
+    driver.execute_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
+    driver.execute_script("Object.defineProperty(navigator, 'plugins', {get: () => [1, 2, 3, 4, 5]})")
+    driver.execute_script("Object.defineProperty(navigator, 'languages', {get: () => ['en-US', 'en']})")
+    # Override Chrome properties
+    driver.execute_script("""
+        Object.defineProperty(navigator, 'hardwareConcurrency', {get: () => 8});
+        Object.defineProperty(navigator, 'maxTouchPoints', {get: () => 0});
+    """)
 
 def main():
     
     #proxy = ["ip:port", "ip:port"]#if you want to use a proxy, you can uncomment the next line and put your proxy list, I recommend using a socks5 proxy
     # Here is a page that can provide you with free proxies: http://free-proxy.cz/en/proxylist/country/all/socks5/ping/all/2
     
-    # Chrome options
+    # Chrome options with stealth enhancements to avoid bot detection
     chrome_options = ChromeOptions()
+    chrome_options.add_argument("--disable-blink-features=AutomationControlled")
     chrome_options.add_argument("--disable-infobars")
-    #chrome_options.add_argument(f'--proxy-server=socks5://{random.choice(proxy)}') # if you want to use a socks5 proxy is for anonimous creation (highly recommended)
-    #chrome_options.add_argument('--ignore-certificate-errors') # if you use a proxy uncomment this line
+    chrome_options.add_argument("--start-maximized")
+    chrome_options.add_argument("--disable-extensions")
+    chrome_options.add_argument("--no-sandbox")
+    chrome_options.add_argument("--disable-dev-shm-usage")
+    chrome_options.add_argument("--ignore-certificate-errors")
+    
+    # Use a random user agent from the rotation list for better stealth
+    random_user_agent = random.choice(USER_AGENTS)
+    chrome_options.add_argument(f"user-agent={random_user_agent}")
+    
+    # Exclude automation flags
+    chrome_options.add_experimental_option("excludeSwitches", ["enable-automation"])
+    chrome_options.add_experimental_option('useAutomationExtension', False)
 
     # WebDriver service
-    ChromeService('chromedriver.exe')
+    service = ChromeService('chromedriver.exe')
     driver = webdriver.Chrome(options=chrome_options)
-
+    
+    # Apply stealth techniques to hide automation
+    hide_driver_properties(driver)
+    
     #change the names to spanic ones down below you can see the list of french names
     first_names = [
         # Male names
@@ -143,7 +189,12 @@ def main():
     your_gender = random.choice(["male", "female", "other"]) #random gender generator 
     your_password = "P@ssWoRd910." # default password
     
-    fill_form(driver, your_username, your_password, your_first_name, your_last_name, your_birthday, your_gender)
+    success = fill_form(driver, your_username, your_password, your_first_name, your_last_name, your_birthday, your_gender)
+    if success:
+        print(f"Gmail account created successfully!")
+    else:
+        print(f"Gmail account creation failed - check error above")
+    driver.quit()
 
 def fill_form(driver, your_username, your_password ,your_first_name, your_last_name, your_birthday, your_gender):
     try:
@@ -154,11 +205,11 @@ def fill_form(driver, your_username, your_password ,your_first_name, your_last_n
         
         fill_birthday_and_gender(driver, wait, your_birthday, your_gender)
         
-        timeSleep(2)
+        timeSleep(3, 6)
         fill_gmailaddress(driver, wait, your_username)
         
         fill_password(driver, wait, your_password)
-        timeSleep(2)
+        timeSleep(4, 7)
         
         # this part i think is not working
         if driver.find_elements(By.ID, "phoneNumberId"):
@@ -168,7 +219,7 @@ def fill_form(driver, your_username, your_password ,your_first_name, your_last_n
             phonenumber_field.send_keys("+2126" + str(random.randint(10000000, 99999999)))
             next_button = driver.find_element(By.CLASS_NAME, "VfPpkd-vQzf8d")
             next_button.click()
-            timeSleep(2)
+            timeSleep(4, 7)
             ok = not driver.find_element(By.CLASS_NAME, "AfGCob")
             while not ok:
                 try:
@@ -176,30 +227,32 @@ def fill_form(driver, your_username, your_password ,your_first_name, your_last_n
                     phonenumber_field.send_keys("+2126" + str(random.randint(10000000, 99999999)))
                     next_button = driver.find_element(By.CLASS_NAME, "VfPpkd-vQzf8d")
                     next_button.click()
-                    timeSleep(2)
+                    timeSleep(5, 8)
                     ok = not driver.find_element(By.CLASS_NAME, "AfGCob")
                 except:
                     pass
         else:
             # Skip phone number and recovery email steps
-            skip_buttons = wait.until(EC.presence_of_all_elements_located((By.CSS_SELECTOR, "button span.VfPpkd-vQzf8d")))
-            for button in skip_buttons:
-                button.click()
+            try:
+                skip_buttons = wait.until(EC.presence_of_all_elements_located((By.XPATH, "//button[.//span[text()='Skip now' or text()='Omitir' or .//span[contains(text(), 'Skip') or contains(text(), 'Omitir')]]]")))
+                for button in skip_buttons:
+                    button.click()
+                    time.sleep(1)
+            except:
+                pass
 
         # Agree to terms
         agree_button = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "button span.VfPpkd-vQzf8d")))
         agree_button.click()
-# Enter and confirm password
+        # Enter and confirm password
         print(f"Your Gmail successfully created:\n{{\ngmail: {your_username}@gmail.com\npassword: {your_password}\n}}")
         with open("output.txt", "a") as f:
             f.write(f"Email: {your_username}@gmail.com\nPassword: {your_password}\n\n")
+        return True  # Return success
     except Exception as e:
         print("Failed to create your Gmail, Sorry")
         print(e)
-    finally:
-        # driver.quit()
-        main()
-# Execute the function to fill out the form
+        return False  # Return failure
 
 #--------------------------------------------------------- fill functions -------------------------------------------------------------
 def fill_name(driver, wait, your_first_name, your_last_name):
@@ -261,7 +314,7 @@ def fill_birthday_and_gender(driver, wait,your_birthday, your_gender):
     )))
 
     driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", gender_option)
-    timeSleep(0)
+    timeSleep(1, 3)  # Wait before clicking
     gender_option.click()
 
     next_button = driver.find_element(By.CLASS_NAME, "VfPpkd-LgbsSe")
@@ -311,8 +364,10 @@ def random_birthday(min_age=18, max_age=70):
     
     return f"{birth_date.day} {birth_date.month} {birth_date.year}" # random birthday from 18 to 70 years old, format: "dd mm yyyy"
 
-def timeSleep(min): 
-    time.sleep(random.randint(min, min+2)) # set random time so google doesn't detect the automation
+def timeSleep(min_val, max_val=None): 
+    if max_val is None:
+        max_val = min_val + 4
+    time.sleep(random.randint(min_val, max_val))  # increased random delay to avoid detection
 
 #initialize script
 if __name__ == "__main__":
