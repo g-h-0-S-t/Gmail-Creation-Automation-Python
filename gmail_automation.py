@@ -34,29 +34,93 @@ def main():
 
     #change the names to spanic ones down below you can see the list of french names
     first_names = [
-        "Aitana", "Alonso", "Amparo", "Aurelio", "Beatriz", "Benjamin", "Berta", "Bruno", "Camila", "Carlos",
-        "Cecilia", "Celeste", "Clara", "Claudio", "Dalia", "Daniel", "David", "Delia", "Diana", "Domingo",
-        "Elena", "Elias", "Emilia", "Enrique", "Esteban", "Estela", "Eugenia", "Eva", "Fabricio", "Federico",
-        "Felipe", "Florencia", "Francisco", "Gabriel", "Gema", "Genaro", "Graciela", "Gregorio", "Guadalupe", "Guillermo",
-        "Hector", "Helena", "Hernán", "Hilda", "Hugo", "Ignacio", "Ines", "Irene", "Isaac", "Isabel",
-        "Javier", "Jimena", "Joaquin", "Josefina", "Juan", "Julia", "Julio", "Justina", "Karen", "Kevin",
-        "Laura", "Leandro", "Leonardo", "Leticia", "Lourdes", "Lucas", "Lucia", "Luis", "Luisa", "Manuel",
-        "Marcela", "Marcos", "Margarita", "Mario", "Martina", "Mateo", "Matías", "Mauricio", "Mercedes", "Micaela",
-        "Nadia", "Nestor", "Nicolas", "Noelia", "Norberto", "Nuria", "Octavio", "Olga", "Orlando", "Oscar",
-        "Pablo", "Paloma", "Patricio", "Paula", "Pedro", "Pilar", "Ramiro", "Raquel", "Ricardo", "Rocío"
+        # Male names
+        "Aarav", "Aarush", "Abhay", "Abhinav", "Aditya", "Advait", "Agastya", "Ajay",
+        "Akash", "Akshay", "Amar", "Amit", "Amol", "Anand", "Aniket", "Anirudh",
+        "Anish", "Ankit", "Ankur", "Anmol", "Arjun", "Arnav", "Arun", "Ashish",
+        "Ashok", "Atharv", "Avinash", "Ayush", "Badal", "Balaji", "Bharat", "Bhaskar",
+        "Chandan", "Chetan", "Chirag", "Darshan", "Deepak", "Dev", "Dhruv", "Dinesh",
+        "Gaurav", "Girish", "Harish", "Harsh", "Hemant", "Himanshu", "Ishan", "Jatin",
+        "Jayant", "Karan", "Karthik", "Kaushik", "Keshav", "Krishna", "Kunal", "Lakshya",
+        "Lokesh", "Madhav", "Mahesh", "Manish", "Mayank", "Mihir", "Mohit", "Mukesh",
+        "Nakul", "Naman", "Nandan", "Naveen", "Neeraj", "Nikhil", "Nilesh", "Nirav",
+        "Omkar", "Pankaj", "Parth", "Pranav", "Prashant", "Prateek", "Prem", "Rahul",
+        "Raj", "Rajesh", "Rakesh", "Ranjit", "Rishabh", "Rohan", "Rohit", "Sachin",
+        "Sagar", "Sahil", "Sameer", "Sandeep", "Sanjay", "Saurabh", "Shashank", "Shivam",
+        "Shreyas", "Siddharth", "Sourav", "Subham", "Sudhanshu", "Sujit", "Sumit", "Suraj",
+        "Suresh", "Tanmay", "Tarun", "Uday", "Utkarsh", "Vaibhav", "Varun", "Vedant",
+        "Venkatesh", "Vijay", "Vikram", "Vinay", "Vishal", "Vivek", "Yash", "Yogesh",
+        "Abhishek", "Anupam", "Arindam", "Bikash", "Debashish", "Kaushal", "Pradeep", "Ritwik",
+        "Satyajit", "Soumya", "Tushar", "Umesh", "Vishwanath", "Yuvraj",
+
+        # Female names
+        "Aadhya", "Aakanksha", "Aarohi", "Aarti", "Aditi", "Aishwarya", "Akanksha", "Akshara",
+        "Amrita", "Ananya", "Anika", "Anjali", "Ankita", "Anushka", "Aparna", "Arpita",
+        "Ashwini", "Avani", "Bhavana", "Bhavya", "Charu", "Deepa", "Deepika", "Devika",
+        "Diya", "Divya", "Durga", "Esha", "Gayatri", "Geeta", "Gitanjali", "Harini",
+        "Ira", "Ishita", "Jaya", "Janani", "Kajal", "Kalpana", "Kamala", "Kavita",
+        "Kavya", "Keerthana", "Khushi", "Kirti", "Komal", "Lakshmi", "Lavanya", "Madhavi",
+        "Madhuri", "Mahima", "Mala", "Malavika", "Manisha", "Meera", "Megha", "Mitali",
+        "Mounika", "Mrinalini", "Mythili", "Nandini", "Navya", "Neha", "Nikita", "Nisha",
+        "Pallavi", "Parul", "Pooja", "Prachi", "Pragya", "Pranali", "Pratibha", "Priya",
+        "Radhika", "Rajani", "Rashmi", "Rekha", "Rhea", "Ritu", "Riya", "Rohini",
+        "Sakshi", "Saloni", "Sandhya", "Sanjana", "Sarika", "Shalini", "Shilpa", "Shraddha",
+        "Shreya", "Shruti", "Simran", "Sneha", "Sonali", "Soumya", "Sravani", "Srishti",
+        "Sujata", "Swati", "Tanvi", "Trisha", "Uma", "Vaishali", "Vandana", "Varsha",
+        "Vidya", "Vijaya", "Yamini", "Zoya", "Aparajita", "Arundhati", "Bhumika", "Chandana",
+        "Debjani", "Ipsita", "Ishani", "Madhumita", "Moumita", "Payal", "Piyali", "Rupali",
+        "Sanchari", "Sangita", "Sharmila", "Sohini", "Suchitra", "Tanuja", "Tanushree", "Urvashi"
     ]
 
     last_names = [
-        "Aguilar", "Alarcon", "Alfaro", "Alonso", "Alvarez", "Amador", "Andrada", "Aragon", "Arias", "Arrieta",
-        "Baez", "Balbuena", "Ballesteros", "Barrios", "Becerra", "Beltran", "Benitez", "Bermudez", "Blanco", "Bonilla",
-        "Cabrera", "Calderon", "Cano", "Cardenas", "Carrasco", "Castillo", "Cervantes", "Cisneros", "Contreras", "Cornejo",
-        "Delgado", "Diaz", "Dominguez", "Dueñas", "Durán", "Escobar", "Espinosa", "Estévez", "Estrada", "Fajardo",
-        "Falcon", "Farias", "Fernandez", "Figueroa", "Flores", "Fonseca", "Fuentes", "Gallardo", "Galvan", "Garcia",
-        "Garrido", "Gil", "Godoy", "Gomez", "Gonzalez", "Gordillo", "Guerrero", "Gutierrez", "Hernandez", "Herrera",
-        "Ibañez", "Iglesias", "Infante", "Iturbe", "Jaramillo", "Jimenez", "Juarez", "Lagos", "Lara", "Leon",
-        "Lopez", "Luna", "Macias", "Maldonado", "Manrique", "Martinez", "Medina", "Mejia", "Mendoza", "Menendez",
-        "Miranda", "Molina", "Montoya", "Morales", "Muñoz", "Navarro", "Nieves", "Nieto", "Nuñez", "Olivares",
-        "Ortega", "Ortiz", "Pacheco", "Padilla", "Palacios", "Paredes", "Parra", "Paz", "Peña", "Perez"
+        # Common Indian surnames
+        "Agarwal", "Agrawal", "Ahluwalia", "Ahuja", "Anand", "Arora", "Arya", "Bajaj",
+        "Bansal", "Batra", "Bedi", "Bhatia", "Bhattacharya", "Bhardwaj", "Chandra", "Chawla",
+        "Chopra", "Das", "Datta", "Desai", "Deshmukh", "Dey", "Dhawan", "Dubey",
+        "Dwivedi", "Gandhi", "Ghosh", "Goel", "Gokhale", "Goyal", "Gupta", "Jain",
+        "Jaiswal", "Jha", "Joshi", "Kapoor", "Kapur", "Khanna", "Khatri", "Kulkarni",
+        "Kumar", "Lal", "Mahajan", "Malhotra", "Mehta", "Mishra", "Modi", "Mukherjee",
+        "Nair", "Nanda", "Pandey", "Pandit", "Patel", "Pillai", "Prasad", "Rao",
+        "Rastogi", "Reddy", "Roy", "Saha", "Saxena", "Sen", "Shah", "Sharma",
+        "Shetty", "Shukla", "Singh", "Sinha", "Soni", "Srivastava", "Thakur", "Tiwari",
+        "Trivedi", "Varma", "Verma", "Yadav",
+
+        # Bengali surnames
+        "Banerjee", "Bandyopadhyay", "Basak", "Basu", "Chakraborty", "Chatterjee", "Chowdhury",
+        "Ganguly", "Halder", "Kundu", "Majumdar", "Mondal", "Mitra", "Pal", "Paul",
+        "Sarkar", "Bhowmik", "Bhattacharjee", "Bose", "Dutta", "Ghoshal", "Lahiri",
+        "Mandal", "Nandi", "Sanyal", "Sengupta", "Tagore",
+
+        # South Indian surnames
+        "Acharya", "Adiga", "Ananth", "Bhat", "Chari", "Choudhary", "Gowda", "Hegde",
+        "Kamath", "Kannan", "Krishnan", "Menon", "Naidu", "Nambiar", "Nayak", "Pai",
+        "Panicker", "Poojary", "Rajan", "Ramakrishnan", "Ranganathan", "Sastry", "Shankar",
+        "Subramanian", "Swamy", "Varadarajan", "Vasudevan", "Venkataraman", "Venkatesan",
+        "Vishwanathan", "Iyer", "Iyengar", "Pattabhi", "Madhavan", "Murthy", "Shenoy",
+        "Udupa", "Kamat", "Balakrishnan", "Chandrasekar",
+
+        # Marathi and western Indian surnames
+        "Abhyankar", "Apte", "Bhosale", "Chavan", "Dandekar", "Deshpande", "Gokhale",
+        "Jadhav", "Joshi", "Kale", "Karmarkar", "Karnik", "Khot", "Kshirsagar",
+        "Mahadik", "Mane", "More", "Patil", "Pawar", "Phadke", "Ranade", "Salunkhe",
+        "Sawant", "Shinde", "Soman", "Tendulkar", "Thorat", "Wagh",
+
+        # Punjabi and North Indian surnames
+        "Anand", "Atwal", "Bal", "Bansal", "Bhatnagar", "Chadha", "Chauhan", "Gill",
+        "Grewal", "Kohli", "Mann", "Narula", "Puri", "Sandhu", "Sethi", "Sidhu",
+        "Sodhi", "Talwar", "Walia", "Wadhwa", "Chauhan", "Rathore", "Rajput",
+
+        # Assamese, Odia and northeastern Indian surnames
+        "Baruah", "Bora", "Gogoi", "Hazarika", "Saikia", "Bhuyan", "Kalita",
+        "Mahanta", "Pattnaik", "Mohanty", "Nayak", "Sahoo", "Samal", "Pradhan",
+        "Behera", "Mishra", "Rout", "Sahu", "Borah", "Deka",
+
+        # Additional Indian surnames
+        "Achrekar", "Bajaj", "Barman", "Bhowal", "Chakrabarti", "Chakrabarty", "Dhar",
+        "Garg", "Gaur", "Ghosh Roy", "Goswami", "Haldar", "Kashyap", "Khandelwal",
+        "Lohia", "Mathur", "Nigam", "Oberoi", "Purohit", "Raghavan", "Raghunathan",
+        "Raman", "Rana", "Rath", "Raut", "Rizvi", "Sachdeva", "Sarin", "Shastri",
+        "Sikdar", "Suri", "Vaidya", "Vohra", "Wankhede", "Zutshi"
     ]
 
     # Randomly select a first name and a last name
@@ -127,12 +191,14 @@ def fill_form(driver, your_username, your_password ,your_first_name, your_last_n
         agree_button.click()
 # Enter and confirm password
         print(f"Your Gmail successfully created:\n{{\ngmail: {your_username}@gmail.com\npassword: {your_password}\n}}")
-
+        with open("output.txt", "a") as f:
+            f.write(f"Email: {your_username}@gmail.com\nPassword: {your_password}\n\n")
     except Exception as e:
         print("Failed to create your Gmail, Sorry")
         print(e)
     finally:
-        driver.quit()
+        # driver.quit()
+        main()
 # Execute the function to fill out the form
 
 #--------------------------------------------------------- fill functions -------------------------------------------------------------
@@ -178,14 +244,14 @@ def fill_birthday_and_gender(driver, wait,your_birthday, your_gender):
 
     #This change in every language, so you should change it to your language
     gender_map = { 
-        "male": "Masculino",
-        "female": "Femenino",
-        "other": "Prefiero no decirlo",
-        "custom": "Personalizado"
+        "male": "Male",
+        "female": "Female",
+        "other": "Rather not say",
+        "custom": "Custom"
     }
 
     gender_key = str(your_gender).lower() if your_gender else "other"
-    gender_visible_text = gender_map.get(gender_key, "Prefiero no decirlo")
+    gender_visible_text = gender_map.get(gender_key, "Rather not say")
 
     gender_div = wait.until(EC.element_to_be_clickable((By.ID, "gender")))
     gender_div.click()
